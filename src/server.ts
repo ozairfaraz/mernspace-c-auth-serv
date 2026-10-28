@@ -1,1 +1,5 @@
-console.log("Server is running");
+function loggerExample(name: string): void {
+  console.log("yo am a function", name);
+}
+
+loggerExample("lemons");
