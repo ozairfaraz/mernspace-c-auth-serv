@@ -15,6 +15,7 @@ export default defineConfig([
     rules: {
       '@typescript-eslint/no-unused-vars': 'warn',
       'dot-notation': 'error',
+      // 'no-console': 'error',
     },
   },
 ])
