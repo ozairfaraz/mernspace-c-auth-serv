@@ -1,12 +1,17 @@
+import app from './app'
 import { Config } from './config'
 
-function loggerExample(name: string): void {
-  console.log('yo am a function', name)
-  const user = {
-    name: 'ozin',
+function startServer(): void {
+  const PORT: number = Number(Config.PORT)
+  // console.log(PORT)
+  try {
+    app.listen(PORT, () => {
+      console.log(`app is running on port ${PORT}`)
+    })
+  } catch (err) {
+    console.log(err)
+    process.exit(1)
   }
-  console.log(user.name)
-  console.log(Config.PORT)
 }
 
-loggerExample('lemons')
+startServer()
