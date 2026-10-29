@@ -1,9 +1,38 @@
-import express from 'express'
+import express, {
+  type Request,
+  type Response,
+  type NextFunction,
+} from 'express'
+
+import { HttpError } from 'http-errors'
+import logger from './config/logger'
 
 const app = express()
 
-app.get('/', (req, res) => {
-  res.send('The server is healthy')
+app.use(express.json())
+
+app.get('/', (_req: Request, res: Response): void => {
+  res.send('server is running healthy')
 })
+
+// Global error handler
+app.use(
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  (err: HttpError, _req: Request, res: Response, _next: NextFunction): void => {
+    logger.error(err.message)
+    const statusCode = err.statusCode || 500
+
+    res.status(statusCode).json({
+      errors: [
+        {
+          type: err.name,
+          message: err.message,
+          path: '',
+          location: '',
+        },
+      ],
+    })
+  },
+)
 
 export default app
