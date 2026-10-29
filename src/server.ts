@@ -1,12 +1,14 @@
 import app from './app'
 import { Config } from './config'
+import logger from './config/logger'
 
 function startServer(): void {
   const PORT: number = Number(Config.PORT)
   // console.log(PORT)
   try {
     app.listen(PORT, () => {
-      console.log(`app is running on port ${PORT}`)
+      logger.info('Server is running on port', { PORT: PORT })
+      logger.error('galti ho gyi')
     })
   } catch (err) {
     console.log(err)
