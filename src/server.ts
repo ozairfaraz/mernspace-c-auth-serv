@@ -8,7 +8,7 @@ function startServer(): void {
   try {
     app.listen(PORT, () => {
       logger.info('Server is running on port', { PORT: PORT })
-      logger.error('galti ho gyi')
+      logger.error('galti ho gyi maaf karna')
     })
   } catch (err) {
     console.log(err)
