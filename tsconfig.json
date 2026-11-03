@@ -43,5 +43,7 @@
     "skipLibCheck": true
   },
   "exclude": ["node_modules/**", "dist/**", "./app.spec.ts"],
-  "include": ["tests/**/*"]
+  "include": ["tests/**/*"],
+  "emitDecoratorMetadata": true,
+  "experimentalDecorators": true
 }
