@@ -74,6 +74,22 @@ describe('POST /auth/register', () => {
       expect(users[0]?.lastName).toBe(userData.lastName)
       expect(users[0]?.email).toBe(userData.email)
     })
+    it('should return an id of the created user', async () => {
+      // ARRANGE
+      const userData = {
+        firstName: 'Faraz',
+        lastName: 'Ozair',
+        email: 'farazozair5@gmail.com',
+        password: 'jelly',
+      }
+      // ACT
+      await request(app).post('/auth/register').send(userData)
+      // ASSERT
+      // const userRepository =
+      const userRepository = connection.getRepository(User)
+      const users = await userRepository.find()
+      expect(users[0]?.id).toBeDefined()
+    })
   })
   describe.skip('missing fields', () => {})
 })
