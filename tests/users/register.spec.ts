@@ -163,4 +163,23 @@ describe('POST /auth/register', () => {
       expect(users).toHaveLength(0)
     })
   })
+  describe('Fields are not in proper format', () => {
+    it('should trim the email field value', async () => {
+      // ARRANGE
+      const userData = {
+        firstName: 'Faraz',
+        lastName: 'Ozair',
+        email: ' farazozair5@gmail.com ',
+        password: 'jelly',
+        role: Roles.CUSTOMER,
+      }
+      const userRepository = connection.getRepository(User)
+      // ACT
+      await request(app).post('/auth/register').send(userData)
+      const users = await userRepository.find()
+      // ASSERT
+      const user = users[0]
+      expect(user?.email).toBe('farazozair5@gmail.com')
+    })
+  })
 })
