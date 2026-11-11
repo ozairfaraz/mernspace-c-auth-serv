@@ -1,13 +1,14 @@
 import express, {
+  type NextFunction,
   type Request,
   type Response,
-  type NextFunction,
 } from 'express'
-import { AuthController } from '../controllers/AuthController'
-import { UserService } from '../services/UserService'
 import { AppDataSource } from '../config/data-source'
-import { User } from '../entity/User'
 import logger from '../config/logger'
+import { AuthController } from '../controllers/AuthController'
+import { User } from '../entity/User'
+import { UserService } from '../services/UserService'
+import registerValidator from '../validators/register-validator'
 
 const authRouter = express.Router()
 
@@ -17,6 +18,7 @@ const authController = new AuthController(userService, logger)
 
 authRouter.post(
   '/register',
+  registerValidator,
   (req: Request, res: Response, next: NextFunction): void => {
     authController.register(req, res, next)
   },
