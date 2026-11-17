@@ -5,6 +5,7 @@ import { AppDataSource } from '../../src/config/data-source'
 // import { truncateTables } from '../utils'
 import { User } from '../../src/entity/User'
 import { Roles } from '../../src/constants'
+import { isJwt } from '../utils'
 
 describe('POST /auth/register', () => {
   let connection: DataSource
@@ -144,6 +145,44 @@ describe('POST /auth/register', () => {
       expect(response.statusCode).toBe(400)
       expect(users).toHaveLength(1)
     })
+    it('should return the access token and refresh token inside a cookie', async () => {
+      // ARRANGE
+      const userData = {
+        firstName: 'Faraz',
+        lastName: 'Ozair',
+        email: 'farazozair5@gmail.com',
+        password: 'jelly',
+      }
+      // ACT
+      const response = await request(app).post('/auth/register').send(userData)
+      // ASSERT
+      interface Headers {
+        ['set-cookie']?: string[]
+      }
+      let accessToken = null
+      let refreshToken = null
+      const cookies = (response.headers as Headers)['set-cookie'] ?? []
+      // console.log(response.headers['set-cookie'])
+      cookies.forEach((cookie) => {
+        // [
+        //   'acessToken=adfa; Max-Age=3600; Domain=localhost; Path=/; Expires=Mon, 16 Nov 2026 21:28:33 GMT; HttpOnly; SameSite=Strict',
+        //   'refreshToken=adfadf; Max-Age=86400; Domain=localhost; Path=/; Expires=Tue, 17 Nov 2026 20:28:33 GMT; HttpOnly; SameSite=Strict'
+        // ]
+
+        if (cookie.startsWith('accessToken=')) {
+          accessToken = cookie?.split(';')[0]?.split('=')[1]
+        }
+        if (cookie.startsWith('refreshToken=')) {
+          refreshToken = cookie?.split(';')[0]?.split('=')[1]
+        }
+      })
+      expect(accessToken).not.toBeNull()
+      expect(refreshToken).not.toBeNull()
+
+      expect(isJwt(accessToken)).toBeTruthy()
+      // console.log(accessToken)
+      expect(isJwt(refreshToken)).toBeTruthy()
+    })
   })
   describe('missing fields', () => {
     it('should return 400 statusCode if email field is missing', async () => {
@@ -153,6 +192,54 @@ describe('POST /auth/register', () => {
         lastName: 'Ozair',
         email: '',
         password: 'jelly',
+      }
+      // ACT
+      const response = await request(app).post('/auth/register').send(userData)
+      // ASSERT
+      expect(response.statusCode).toBe(400)
+      const userRepository = connection.getRepository(User)
+      const users = await userRepository.find()
+      expect(users).toHaveLength(0)
+    })
+    it('should return 400 statusCode if firstName is missing', async () => {
+      // ARRANGE
+      const userData = {
+        firstName: '',
+        lastName: 'Ozair',
+        email: 'farazozair5@gmail.com',
+        password: 'jelly',
+      }
+      // ACT
+      const response = await request(app).post('/auth/register').send(userData)
+      // ASSERT
+      expect(response.statusCode).toBe(400)
+      const userRepository = connection.getRepository(User)
+      const users = await userRepository.find()
+      expect(users).toHaveLength(0)
+    })
+    it('should return 400 statusCode if lastName is missing', async () => {
+      // ARRANGE
+      const userData = {
+        firstName: 'Faraz',
+        lastName: '',
+        email: 'farazozair5@gmail.com',
+        password: 'jelly',
+      }
+      // ACT
+      const response = await request(app).post('/auth/register').send(userData)
+      // ASSERT
+      expect(response.statusCode).toBe(400)
+      const userRepository = connection.getRepository(User)
+      const users = await userRepository.find()
+      expect(users).toHaveLength(0)
+    })
+    it('should return 400 statusCode if password is missing', async () => {
+      // ARRANGE
+      const userData = {
+        firstName: 'Faraz',
+        lastName: 'Ozair',
+        email: 'farazozair5@gmail.com',
+        password: '',
       }
       // ACT
       const response = await request(app).post('/auth/register').send(userData)
@@ -180,6 +267,51 @@ describe('POST /auth/register', () => {
       // ASSERT
       const user = users[0]
       expect(user?.email).toBe('farazozair5@gmail.com')
+    })
+    it('should return 400 statusCode if email is invalid', async () => {
+      // ARRANGE
+      const userData = {
+        firstName: 'Faraz',
+        lastName: 'Ozair',
+        email: 'jel@key@..p.com',
+        password: 'jelly',
+        role: Roles.CUSTOMER,
+      }
+      // ACT
+      const response = await request(app).post('/auth/register').send(userData)
+      // ASSERT
+      expect(response.statusCode).toBe(400)
+    })
+    it('should return 400 statusCode if password length is less that 8', async () => {
+      // ARRANGE
+      const userData = {
+        firstName: 'Faraz',
+        lastName: 'Ozair',
+        email: 'farazozair5@gmail.com',
+        password: 'asdfadsffadsfadsf',
+        role: Roles.CUSTOMER,
+      }
+      // ACT
+      const response = await request(app).post('/auth/register').send(userData)
+      // ASSERT
+      expect(response.statusCode).toBe(400)
+    })
+    it('should return an array of error messages if email is missing', async () => {
+      // ARRANGE
+      const userData = {
+        firstName: 'Faraz',
+        lastName: 'Ozair',
+        email: '',
+        password: 'jelly',
+        role: Roles.CUSTOMER,
+      }
+      // ACT
+      const response = await request(app).post('/auth/register').send(userData)
+      // ASSERT
+      expect(response.body).toHaveProperty('errors')
+      expect(
+        (response.body as Record<string, string>)?.errors?.length,
+      ).toBeGreaterThan(0)
     })
   })
 })

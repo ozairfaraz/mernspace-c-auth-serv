@@ -46,5 +46,5 @@
     "strictPropertyInitialization": false
   },
   "exclude": ["node_modules/**", "dist/**", "./app.spec.ts"],
-  "include": ["tests/**/*", "src/**/*"]
+  "include": ["tests/**/*", "src/**/*", "scripts"]
 }
