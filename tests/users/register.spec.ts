@@ -4,6 +4,7 @@ import { DataSource } from 'typeorm'
 import { AppDataSource } from '../../src/config/data-source'
 // import { truncateTables } from '../utils'
 import { User } from '../../src/entity/User'
+import { RefreshToken } from '../../src/entity/RefreshToken'
 import { Roles } from '../../src/constants'
 import { isJwt } from '../utils'
 
@@ -182,6 +183,27 @@ describe('POST /auth/register', () => {
       expect(isJwt(accessToken)).toBeTruthy()
       // console.log(accessToken)
       expect(isJwt(refreshToken)).toBeTruthy()
+    })
+    it('should store the refresh token in the database', async () => {
+      const userData = {
+        firstName: 'Faraz',
+        lastName: 'Ozair',
+        email: 'farazozair5@gmail.com',
+        password: 'jelly',
+      }
+      // ACT
+      const response = await request(app).post('/auth/register').send(userData)
+      // ASSERT
+      const refreshTokenRepo = connection.getRepository(RefreshToken)
+      // const refreshTokens = await refreshTokenRepo.find()
+      // expect(refreshTokens).toHaveLength(1)
+      const tokens = await refreshTokenRepo
+        .createQueryBuilder('RefreshToken')
+        .where('RefreshToken.userId = :userId', {
+          userId: (response.body as Record<string, string>).id,
+        })
+        .getMany()
+      expect(tokens).toHaveLength(1)
     })
   })
   describe('missing fields', () => {

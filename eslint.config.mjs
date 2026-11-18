@@ -20,7 +20,7 @@ export default defineConfig([
       globals: { ...globals.node },
     },
     rules: {
-      '@typescript-eslint/no-unused-vars': 'warn',
+      // '@typescript-eslint/no-unused-vars': 'warn',
       'dot-notation': 'error',
       // 'no-console': 'error',
       '@typescript-eslint/no-misused-promises': 'off',
