@@ -2,7 +2,6 @@ import request from 'supertest'
 import app from '../../src/app'
 import { DataSource } from 'typeorm'
 import { AppDataSource } from '../../src/config/data-source'
-// import { truncateTables } from '../utils'
 import { User } from '../../src/entity/User'
 import { RefreshToken } from '../../src/entity/RefreshToken'
 import { Roles } from '../../src/constants'
@@ -185,6 +184,7 @@ describe('POST /auth/register', () => {
       expect(isJwt(refreshToken)).toBeTruthy()
     })
     it('should store the refresh token in the database', async () => {
+      // ARRANGE
       const userData = {
         firstName: 'Faraz',
         lastName: 'Ozair',

@@ -1,14 +1,15 @@
 import app from './app'
 import { Config } from './config'
+import { AppDataSource } from './config/data-source'
 import logger from './config/logger'
 
-function startServer(): void {
+async function startServer() {
   const PORT: number = Number(Config.PORT)
-  // console.log(PORT)
   try {
+    await AppDataSource.initialize()
+    logger.info('Database successfully connected')
     app.listen(PORT, () => {
       logger.info('Server is running on port', { PORT: PORT })
-      logger.error('galti ho gyi maaf karna')
     })
   } catch (err) {
     console.log(err)
