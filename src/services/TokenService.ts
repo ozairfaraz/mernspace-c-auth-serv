@@ -4,8 +4,13 @@ import createHttpError from 'http-errors'
 import { sign } from 'jsonwebtoken'
 import { type JwtPayload } from 'jsonwebtoken'
 import { Config } from '../config'
+import { RefreshToken } from '../entity/RefreshToken'
+import { User } from '../entity/User'
+import { type Repository } from 'typeorm'
 
 export class TokenService {
+  constructor(private refreshTokenRepository: Repository<RefreshToken>) {}
+
   generateAccessToken(payload: JwtPayload) {
     let privateKey: Buffer
     try {
@@ -32,5 +37,14 @@ export class TokenService {
       jwtid: String(payload.id),
     })
     return refreshToken
+  }
+
+  async persistRefreshToken(user: User) {
+    const MS_IN_A_YEAR = 1000 * 60 * 60 * 24 * 365 // TODO: make a function so it also includes leap year
+    const newRefreshToken = await this.refreshTokenRepository.save({
+      user: user,
+      expiresAt: new Date(Date.now() + MS_IN_A_YEAR),
+    })
+    return newRefreshToken
   }
 }
