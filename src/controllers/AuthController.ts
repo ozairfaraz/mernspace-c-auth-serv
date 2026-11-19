@@ -143,7 +143,7 @@ export class AuthController {
       })
 
       this.logger.info('User has been logged in', { id: user.id })
-      res.status(201).json({
+      res.json({
         id: user.id,
         message: 'User logged in successfully!',
       })
