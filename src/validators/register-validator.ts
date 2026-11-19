@@ -1,13 +1,13 @@
 import { checkSchema } from 'express-validator'
 
-// export default [body('email').notEmpty()]
-
 export default checkSchema({
   email: {
     errorMessage: 'email is required',
     notEmpty: true,
     trim: true,
-    isEmail: true,
+    isEmail: {
+      errorMessage: 'Email should be a valid email',
+    },
   },
   firstName: {
     errorMessage: 'firstName is required',
