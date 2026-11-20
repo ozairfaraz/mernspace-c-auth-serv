@@ -7,7 +7,9 @@ async function startServer() {
   const PORT: number = Number(Config.PORT)
   try {
     await AppDataSource.initialize()
-    logger.info('Database successfully connected')
+    logger.info(
+      `Database successfully connected and env set to ${Config.NODE_ENV}`,
+    )
     app.listen(PORT, () => {
       logger.info('Server is running on port', { PORT: PORT })
     })
