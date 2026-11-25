@@ -1,5 +1,5 @@
 import { type Response, type NextFunction } from 'express'
-import { type RegisterUserRequest } from '../types'
+import { type authRequest, type RegisterUserRequest } from '../types'
 import { type UserService } from '../services/UserService'
 import { type Logger } from 'winston'
 import { validationResult } from 'express-validator'
@@ -150,5 +150,11 @@ export class AuthController {
     } catch (err) {
       next(err)
     }
+  }
+
+  async self(req: authRequest, res: Response) {
+    // token req.auth.id
+    const user = await this.userService.findById(Number(req.auth.sub))
+    res.json(user)
   }
 }

@@ -13,6 +13,8 @@ import { TokenService } from '../services/TokenService'
 import { RefreshToken } from '../entity/RefreshToken'
 import loginValidator from '../validators/login-validator'
 import { CredentialService } from '../services/CredentialService'
+import authenticate from '../middlewares/authenticate'
+import { authRequest } from '../types'
 
 const authRouter = express.Router()
 
@@ -31,7 +33,7 @@ const authController = new AuthController(
 authRouter.post(
   '/register',
   registerValidator,
-  (req: Request, res: Response, next: NextFunction): void => {
+  (req: Request, res: Response, next: NextFunction) => {
     authController.register(req, res, next)
   },
 )
@@ -39,9 +41,13 @@ authRouter.post(
 authRouter.post(
   '/login',
   loginValidator,
-  (req: Request, res: Response, next: NextFunction): void => {
+  (req: Request, res: Response, next: NextFunction) => {
     authController.login(req, res, next)
   },
 )
+
+authRouter.get('/self', authenticate, (req: Request, res: Response) => {
+  authController.self(req as authRequest, res)
+})
 
 export default authRouter

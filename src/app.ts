@@ -9,10 +9,12 @@ import express, {
 import { HttpError } from 'http-errors'
 import logger from './config/logger'
 import authRouter from './routes/auth'
+import cookieParser from 'cookie-parser'
 
 const app = express()
 
 app.use(express.json())
+app.use(cookieParser())
 
 app.get('/', (_req: Request, res: Response): void => {
   res.send('server is running healthy')
