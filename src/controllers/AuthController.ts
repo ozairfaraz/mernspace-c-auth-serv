@@ -155,6 +155,6 @@ export class AuthController {
   async self(req: authRequest, res: Response) {
     // token req.auth.id
     const user = await this.userService.findById(Number(req.auth.sub))
-    res.json(user)
+    res.json({ ...user, password: undefined })
   }
 }

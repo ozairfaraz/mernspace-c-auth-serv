@@ -6,7 +6,7 @@ import createJWKSMock from 'mock-jwks'
 import { User } from '../../src/entity/User'
 import { Roles } from '../../src/constants'
 
-describe('POST /auth/login', () => {
+describe('POST /auth/self', () => {
   let connection: DataSource
   let jwks: ReturnType<typeof createJWKSMock>
 
@@ -66,8 +66,33 @@ describe('POST /auth/login', () => {
         .send()
       // ASSERT
       // Check if userId matches with registered user
-      console.log(response.body)
       expect((response.body as Record<string, string>).id).toBe(data.id)
+    })
+    it('should not return password fiels', async () => {
+      // Register user
+      const userData = {
+        firstName: 'Faraz',
+        lastName: 'Ozair',
+        email: 'lel5@gmail.com',
+        password: 'jelly',
+      }
+      const userRepository = connection.getRepository(User)
+      const data = await userRepository.save({
+        ...userData,
+        role: Roles.CUSTOMER,
+      })
+      // Generate token
+      const accessToken = jwks.token({ sub: String(data.id), role: data.role })
+      // Add token to cookie
+      const response = await request(app)
+        .get('/auth/self')
+        .set('Cookie', [`accessToken=${accessToken};`])
+        .send()
+      // ASSERT
+      // Check if userId matches with registered user
+      expect(response.body as Record<string, string>).not.toHaveProperty(
+        'password',
+      )
     })
   })
 
