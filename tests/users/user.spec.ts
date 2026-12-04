@@ -94,6 +94,25 @@ describe('POST /auth/self', () => {
         'password',
       )
     })
+
+    it('should return 401 status code if token is not found', async () => {
+      // Register user
+      const userData = {
+        firstName: 'Faraz',
+        lastName: 'Ozair',
+        email: 'lel5@gmail.com',
+        password: 'jelly',
+      }
+      const userRepository = connection.getRepository(User)
+      await userRepository.save({
+        ...userData,
+        role: Roles.CUSTOMER,
+      })
+      // Add token to cookie
+      const response = await request(app).get('/auth/self').send()
+      // ASSERT
+      expect(response.statusCode).toBe(401)
+    })
   })
 
   describe('Missing fields', () => {})
