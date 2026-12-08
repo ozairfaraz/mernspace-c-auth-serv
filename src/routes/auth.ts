@@ -16,6 +16,7 @@ import { CredentialService } from '../services/CredentialService'
 import authenticate from '../middlewares/authenticate'
 import { authRequest } from '../types'
 import validateRefreshToken from '../middlewares/validateRefreshToken'
+import parseRefreshToken from '../middlewares/parseRefreshToken'
 
 const authRouter = express.Router()
 
@@ -56,6 +57,15 @@ authRouter.post(
   validateRefreshToken,
   (req: Request, res: Response, next: NextFunction) => {
     authController.refresh(req as authRequest, res, next)
+  },
+)
+
+authRouter.post(
+  '/logout',
+  authenticate,
+  parseRefreshToken,
+  (req: Request, res: Response, next: NextFunction) => {
+    authController.logout(req as authRequest, res, next)
   },
 )
 
