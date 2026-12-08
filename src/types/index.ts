@@ -16,5 +16,10 @@ export interface authRequest extends Request {
   auth: {
     sub: string
     role: number
+    id?: string
   }
+}
+
+export interface IRefreshTokenPayload {
+  id: string
 }

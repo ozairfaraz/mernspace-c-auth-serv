@@ -15,6 +15,7 @@ import loginValidator from '../validators/login-validator'
 import { CredentialService } from '../services/CredentialService'
 import authenticate from '../middlewares/authenticate'
 import { authRequest } from '../types'
+import validateRefreshToken from '../middlewares/validateRefreshToken'
 
 const authRouter = express.Router()
 
@@ -49,5 +50,13 @@ authRouter.post(
 authRouter.get('/self', authenticate, (req: Request, res: Response) => {
   authController.self(req as authRequest, res)
 })
+
+authRouter.post(
+  '/refresh',
+  validateRefreshToken,
+  (req: Request, res: Response, next: NextFunction) => {
+    authController.refresh(req as authRequest, res, next)
+  },
+)
 
 export default authRouter

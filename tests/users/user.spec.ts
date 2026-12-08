@@ -94,7 +94,6 @@ describe('POST /auth/self', () => {
         'password',
       )
     })
-
     it('should return 401 status code if token is not found', async () => {
       // Register user
       const userData = {
