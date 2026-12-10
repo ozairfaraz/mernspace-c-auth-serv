@@ -23,3 +23,8 @@ export interface authRequest extends Request {
 export interface IRefreshTokenPayload {
   id: string
 }
+
+export interface ITenant {
+  name: string
+  address: string
+}
