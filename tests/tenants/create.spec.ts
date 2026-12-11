@@ -3,19 +3,28 @@ import { AppDataSource } from '../../src/config/data-source'
 import request from 'supertest'
 import app from '../../src/app'
 import { Tenant } from '../../src/entity/Tenant'
+import createJWKSMock from 'mock-jwks'
+import { Roles } from '../../src/constants'
 
 describe('POST /tenants', () => {
   let connection: DataSource
+  let jwks: ReturnType<typeof createJWKSMock>
 
   beforeAll(async () => {
+    jwks = createJWKSMock('http://localhost:3000')
     connection = await AppDataSource.initialize()
   })
 
   beforeEach(async () => {
     //Truncate Database
     // await truncateTables(connection)
+    jwks.start()
     await connection.dropDatabase()
     await connection.synchronize()
+  })
+
+  afterEach(() => {
+    jwks.stop()
   })
 
   afterAll(async () => {
@@ -28,8 +37,12 @@ describe('POST /tenants', () => {
         name: 'tenant name',
         address: 'tenant address',
       }
+      const accessToken = jwks.token({ sub: '1', role: Roles.ADMIN })
 
-      const response = await request(app).post('/tenants').send(tenantData)
+      const response = await request(app)
+        .post('/tenants')
+        .set('Cookie', [`accessToken=${accessToken}`])
+        .send(tenantData)
 
       expect(response.statusCode).toBe(201)
     })
@@ -38,14 +51,32 @@ describe('POST /tenants', () => {
         name: 'tenant name',
         address: 'tenant address',
       }
+      const accessToken = jwks.token({ sub: '1', role: Roles.ADMIN })
 
-      await request(app).post('/tenants').send(tenantData)
+      await request(app)
+        .post('/tenants')
+        .set('Cookie', [`accessToken=${accessToken}`])
+        .send(tenantData)
 
       const tenantRepo = connection.getRepository(Tenant)
       const tenants = await tenantRepo.find()
       expect(tenants).toHaveLength(1)
       expect(tenants[0]?.name).toBe(tenantData.name)
       expect(tenants[0]?.address).toBe(tenantData.address)
+    })
+    it('should give 401 status code if user is not authenticated', async () => {
+      const tenantData = {
+        name: 'tenant name',
+        address: 'tenant address',
+      }
+
+      const response = await request(app).post('/tenants').send(tenantData)
+
+      expect(response.statusCode).toBe(401)
+
+      const tenantRepo = connection.getRepository(Tenant)
+      const tenants = await tenantRepo.find()
+      expect(tenants).toHaveLength(0)
     })
   })
 
