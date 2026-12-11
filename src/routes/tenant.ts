@@ -11,6 +11,7 @@ import logger from '../config/logger'
 import authenticate from '../middlewares/authenticate'
 import { canAccess } from '../middlewares/canAccess'
 import { Roles } from '../constants'
+import tenantCreateValidator from '../validators/tenant-create-validator'
 
 const router = express.Router()
 
@@ -22,8 +23,18 @@ router.post(
   '/',
   authenticate,
   canAccess([Roles.ADMIN]),
+  tenantCreateValidator,
   (req: Request, res: Response, next: NextFunction) => {
     tenantController.create(req, res, next)
+  },
+)
+
+router.get(
+  '/',
+  authenticate,
+  canAccess([Roles.ADMIN, Roles.MANAGER, Roles.CUSTOMER]),
+  (req: Request, res: Response, next: NextFunction) => {
+    tenantController.getAll(req, res, next)
   },
 )
 

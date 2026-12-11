@@ -78,7 +78,6 @@ describe('POST /tenants', () => {
       const tenants = await tenantRepo.find()
       expect(tenants).toHaveLength(0)
     })
-
     it('should give 403 status code if user is not admin', async () => {
       const tenantData = {
         name: 'tenant name',
@@ -91,6 +90,23 @@ describe('POST /tenants', () => {
         .send(tenantData)
 
       expect(response.statusCode).toBe(403)
+
+      const tenantRepo = connection.getRepository(Tenant)
+      const tenants = await tenantRepo.find()
+      expect(tenants).toHaveLength(0)
+    })
+    it('should give 400 status code if name and address fields are invalid', async () => {
+      const tenantData = {
+        name: '',
+        address: '',
+      }
+      const adminToken = jwks.token({ sub: '1', role: Roles.ADMIN })
+      const response = await request(app)
+        .post('/tenants')
+        .set('Cookie', [`accessToken=${adminToken}`])
+        .send(tenantData)
+
+      expect(response.statusCode).toBe(400)
 
       const tenantRepo = connection.getRepository(Tenant)
       const tenants = await tenantRepo.find()
