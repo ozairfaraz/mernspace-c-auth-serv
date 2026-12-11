@@ -15,7 +15,7 @@ export interface RegisterUserRequest extends Request {
 export interface authRequest extends Request {
   auth: {
     sub: string
-    role: number
+    role: string
     id?: string
   }
 }
