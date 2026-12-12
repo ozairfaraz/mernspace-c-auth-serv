@@ -47,4 +47,26 @@ export class UserService {
       },
     })
   }
+
+  async getAll() {
+    return await this.userRepository.find()
+  }
+
+  async patchOneById(
+    userId: number,
+    data: Partial<UserData> & { tenantId?: number },
+  ) {
+    const user = await this.userRepository.findOneBy({ id: userId })
+    if (!user) return null
+    if (data.firstName !== undefined) user.firstName = data.firstName
+    if (data.lastName !== undefined) user.lastName = data.lastName
+    if (data.email !== undefined) user.email = data.email
+    if (data.password) user.password = await bcrypt.hash(data.password, 10)
+    if (data.tenantId) user.tenant = { id: data.tenantId } as User['tenant']
+    return await this.userRepository.save(user)
+  }
+
+  async deleteOneById(userId: number) {
+    return await this.userRepository.delete({ id: userId })
+  }
 }

@@ -21,6 +21,10 @@ export class User {
   @Column()
   role: string
 
+  // this is nullable but still
+  // TODO: write migration file and make the type nullable too so its honest
+  // @ManyToOne(() => Tenant, { nullable: true, onDelete: 'SET NULL' })
+  // somethings like this
   @ManyToOne(() => Tenant)
   tenant: Tenant
 }
