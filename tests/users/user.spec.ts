@@ -114,5 +114,5 @@ describe('POST /auth/self', () => {
     })
   })
 
-  describe('Missing fields', () => {})
+  // describe.skip('Missing fields', () => {})
 })

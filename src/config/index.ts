@@ -1,7 +1,10 @@
 import { config } from 'dotenv'
 import path from 'node:path'
+
+// TODO: make the quite property false when after ruinning all test or in production
 config({
   path: path.join(__dirname, `../../.env.${process.env.NODE_ENV || 'dev'}`),
+  quiet: true,
 })
 
 const {

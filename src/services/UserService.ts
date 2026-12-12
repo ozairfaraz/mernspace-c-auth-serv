@@ -1,13 +1,12 @@
 import bcrypt from 'bcrypt'
 import createHttpError from 'http-errors'
 import { type Repository } from 'typeorm'
-import { Roles } from '../constants'
 import { User } from '../entity/User'
 import { type UserData } from '../types'
 
 export class UserService {
   constructor(private userRepository: Repository<User>) {}
-  async create({ firstName, lastName, email, password }: UserData) {
+  async create({ firstName, lastName, email, password, role }: UserData) {
     const user = await this.userRepository.findOne({ where: { email: email } })
     if (user) {
       const err = createHttpError(400, 'email already exists!')
@@ -22,7 +21,7 @@ export class UserService {
         lastName,
         email,
         password: hashedPassword,
-        role: Roles.CUSTOMER,
+        role,
       })
     } catch {
       const err = createHttpError(

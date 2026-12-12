@@ -10,6 +10,7 @@ import { HttpError } from 'http-errors'
 import logger from './config/logger'
 import authRouter from './routes/auth'
 import tenantRouter from './routes/tenant'
+import userRouter from './routes/user'
 import cookieParser from 'cookie-parser'
 
 const app = express()
@@ -24,6 +25,7 @@ app.get('/', (_req: Request, res: Response): void => {
 
 app.use('/auth', authRouter)
 app.use('/tenants', tenantRouter)
+app.use('/users', userRouter)
 
 // Global error handler
 app.use(
