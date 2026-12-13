@@ -2,7 +2,6 @@ import { type Request, type Response, type NextFunction } from 'express'
 import { type Logger } from 'winston'
 import { validationResult } from 'express-validator'
 import { UserService } from '../services/UserService'
-import { Roles } from '../constants'
 import createHttpError from 'http-errors'
 
 export class UserController {
@@ -19,13 +18,14 @@ export class UserController {
     }
 
     try {
-      const { firstName, lastName, email, password } = req.body
+      const { firstName, lastName, email, password, role, tenantId } = req.body
       const user = await this.userService.create({
         firstName,
         lastName,
         email,
         password,
-        role: Roles.MANAGER,
+        role,
+        tenantId,
       })
       res.status(201).json({ id: user.id })
     } catch (err) {

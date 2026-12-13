@@ -57,7 +57,7 @@ describe('GET /users', () => {
         email: 'lel5@gmail.com',
         password: 'jelly1234',
         tenantId: tenantResponse.body.id,
-        // role: Roles.MANAGER,
+        role: Roles.MANAGER,
       }
 
       const managerToken = jwks.token({ sub: '1', role: Roles.MANAGER })
@@ -96,6 +96,7 @@ describe('GET /users', () => {
         email: 'lel5@gmail.com',
         password: 'jelly1234',
         tenantId: tenantResponse.body.id,
+        role: Roles.MANAGER,
       }
 
       const managerToken = jwks.token({ sub: '1', role: Roles.MANAGER })
@@ -134,6 +135,7 @@ describe('GET /users', () => {
         email: 'lel5@gmail.com',
         password: 'jelly1234',
         tenantId: tenantResponse.body.id,
+        role: Roles.MANAGER,
       }
 
       const managerToken = jwks.token({ sub: '1', role: Roles.MANAGER })
@@ -172,6 +174,7 @@ describe('GET /users', () => {
         email: 'lel5@gmail.com',
         password: 'jelly1234',
         tenantId: tenantResponse.body.id,
+        role: Roles.MANAGER,
       }
 
       const managerToken = jwks.token({ sub: '1', role: Roles.MANAGER })
@@ -215,6 +218,7 @@ describe('GET /users', () => {
         email: 'lel5@gmail.com',
         password: 'jelly1234',
         tenantId: tenantResponse.body.id,
+        role: Roles.MANAGER,
       }
 
       const managerToken = jwks.token({ sub: '1', role: Roles.MANAGER })

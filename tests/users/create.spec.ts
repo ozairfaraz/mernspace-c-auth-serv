@@ -55,7 +55,7 @@ describe('POST /users', () => {
         email: 'lel5@gmail.com',
         password: 'jelly1234',
         tenantId: tenantResponse.body.id,
-        // role: Roles.MANAGER,
+        role: Roles.MANAGER,
       }
       const response = await request(app)
         .post('/users')
@@ -86,7 +86,7 @@ describe('POST /users', () => {
         email: 'lel5@gmail.com',
         password: 'jelly1234',
         tenantId: tenantResponse.body.id,
-        // role: Roles.MANAGER,
+        role: Roles.MANAGER,
       }
       await request(app)
         .post('/users')
@@ -121,7 +121,7 @@ describe('POST /users', () => {
         email: 'lel5@gmail.com',
         password: 'jelly1234',
         tenantId: tenantResponse.body.id,
-        // role: Roles.MANAGER,
+        role: Roles.MANAGER,
       }
       await request(app)
         .post('/users')
