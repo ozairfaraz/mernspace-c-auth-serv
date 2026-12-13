@@ -60,15 +60,14 @@ describe('GET /users', () => {
         role: Roles.MANAGER,
       }
 
-      const managerToken = jwks.token({ sub: '1', role: Roles.MANAGER })
       await request(app)
         .post('/users')
-        .set('Cookie', [`accessToken=${managerToken}`])
+        .set('Cookie', [`accessToken=${adminToken}`])
         .send(userData)
 
       const response = await request(app)
         .get('/users')
-        .set('Cookie', [`accessToken=${managerToken}`])
+        .set('Cookie', [`accessToken=${adminToken}`])
         .send()
 
       // ASSERT
@@ -99,7 +98,6 @@ describe('GET /users', () => {
         role: Roles.MANAGER,
       }
 
-      const managerToken = jwks.token({ sub: '1', role: Roles.MANAGER })
       await request(app)
         .post('/users')
         .set('Cookie', [`accessToken=${adminToken}`])
@@ -107,7 +105,7 @@ describe('GET /users', () => {
 
       const response = await request(app)
         .get('/users')
-        .set('Cookie', [`accessToken=${managerToken}`])
+        .set('Cookie', [`accessToken=${adminToken}`])
         .send()
 
       // ASSERT
@@ -138,7 +136,6 @@ describe('GET /users', () => {
         role: Roles.MANAGER,
       }
 
-      const managerToken = jwks.token({ sub: '1', role: Roles.MANAGER })
       await request(app)
         .post('/users')
         .set('Cookie', [`accessToken=${adminToken}`])
@@ -146,7 +143,7 @@ describe('GET /users', () => {
 
       const response = await request(app)
         .get('/users/1')
-        .set('Cookie', [`accessToken=${managerToken}`])
+        .set('Cookie', [`accessToken=${adminToken}`])
         .send()
 
       // ASSERT
@@ -177,7 +174,6 @@ describe('GET /users', () => {
         role: Roles.MANAGER,
       }
 
-      const managerToken = jwks.token({ sub: '1', role: Roles.MANAGER })
       await request(app)
         .post('/users')
         .set('Cookie', [`accessToken=${adminToken}`])
@@ -185,7 +181,7 @@ describe('GET /users', () => {
 
       const response = await request(app)
         .patch('/users/1')
-        .set('Cookie', [`accessToken=${managerToken}`])
+        .set('Cookie', [`accessToken=${adminToken}`])
         .send({ password: 'jej5@gmail.com', email: 'jej5@gmail.com' })
 
       // ASSERT
@@ -221,7 +217,6 @@ describe('GET /users', () => {
         role: Roles.MANAGER,
       }
 
-      const managerToken = jwks.token({ sub: '1', role: Roles.MANAGER })
       await request(app)
         .post('/users')
         .set('Cookie', [`accessToken=${adminToken}`])
@@ -229,7 +224,7 @@ describe('GET /users', () => {
 
       await request(app)
         .delete('/users/1')
-        .set('Cookie', [`accessToken=${managerToken}`])
+        .set('Cookie', [`accessToken=${adminToken}`])
         .send()
 
       // ASSERT

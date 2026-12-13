@@ -30,19 +30,14 @@ router.post(
   },
 )
 
-router.get(
-  '/',
-  authenticate,
-  canAccess([Roles.ADMIN, Roles.MANAGER, Roles.CUSTOMER]),
-  (req: Request, res: Response, next: NextFunction) => {
-    tenantController.getAll(req, res, next)
-  },
-)
+router.get('/', (req: Request, res: Response, next: NextFunction) => {
+  tenantController.getAll(req, res, next)
+})
 
 router.get(
   '/:tenantId',
   authenticate,
-  canAccess([Roles.ADMIN, Roles.MANAGER, Roles.CUSTOMER]),
+  canAccess([Roles.ADMIN]),
   (req: Request, res: Response, next: NextFunction) => {
     tenantController.getOne(req, res, next)
   },
@@ -51,7 +46,7 @@ router.get(
 router.patch(
   '/:tenantId',
   authenticate,
-  canAccess([Roles.ADMIN, Roles.MANAGER, Roles.CUSTOMER]),
+  canAccess([Roles.ADMIN]),
   tenantPatchValidator,
   (req: Request, res: Response, next: NextFunction) => {
     tenantController.updateOne(req, res, next)
@@ -61,7 +56,7 @@ router.patch(
 router.delete(
   '/:tenantId',
   authenticate,
-  canAccess([Roles.ADMIN, Roles.MANAGER, Roles.CUSTOMER]),
+  canAccess([Roles.ADMIN]),
   (req: Request, res: Response, next: NextFunction) => {
     tenantController.deleteOne(req, res, next)
   },
