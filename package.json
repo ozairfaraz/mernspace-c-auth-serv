@@ -5,13 +5,14 @@
   "main": "index.js",
   "scripts": {
     "dev": "cross-env NODE_ENV=dev nodemon src/server.ts",
+    "build":"tsc -p tsconfig.build.json",
     "format:fix": "prettier . --write",
     "format:check": "prettier . --check",
     "lint:fix": "eslint . --fix",
     "lint:check": "eslint .",
     "test": "jest --watch --runInBand",
     "prepare": "husky",
-    "start": "ts-node src/index.ts",
+    "start": "ts-node dist/server.js",
     "migration:generate": "typeorm-ts-node-commonjs migration:generate",
     "migration:run": "typeorm-ts-node-commonjs migration:run",
     "migration:create": "typeorm-ts-node-commonjs migration:create"
