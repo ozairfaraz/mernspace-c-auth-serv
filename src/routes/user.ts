@@ -26,7 +26,7 @@ router.post(
   canAccess([Roles.ADMIN]),
   managerCreateValidator,
   (req: Request, res: Response, next: NextFunction) => {
-    userController.create(req, res, next)
+    return userController.create(req, res, next)
   },
 )
 
@@ -35,7 +35,7 @@ router.get(
   authenticate,
   canAccess([Roles.ADMIN]),
   (req: Request, res: Response, next: NextFunction) => {
-    userController.getAll(req, res, next)
+    return userController.getAll(req, res, next)
   },
 )
 
@@ -44,7 +44,7 @@ router.get(
   authenticate,
   canAccess([Roles.ADMIN]),
   (req: Request, res: Response, next: NextFunction) => {
-    userController.getOneById(req, res, next)
+    return userController.getOneById(req, res, next)
   },
 )
 
@@ -54,7 +54,7 @@ router.patch(
   canAccess([Roles.ADMIN]),
   managerPatchValidator,
   (req: Request, res: Response, next: NextFunction) => {
-    userController.patchOneById(req, res, next)
+    return userController.patchOneById(req, res, next)
   },
 )
 
@@ -63,7 +63,7 @@ router.delete(
   authenticate,
   canAccess([Roles.ADMIN]),
   (req: Request, res: Response, next: NextFunction) => {
-    userController.deleteOneById(req, res, next)
+    return userController.deleteOneById(req, res, next)
   },
 )
 

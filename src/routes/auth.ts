@@ -36,7 +36,7 @@ authRouter.post(
   '/register',
   registerValidator,
   (req: Request, res: Response, next: NextFunction) => {
-    authController.register(req, res, next)
+    return authController.register(req, res, next)
   },
 )
 
@@ -44,19 +44,19 @@ authRouter.post(
   '/login',
   loginValidator,
   (req: Request, res: Response, next: NextFunction) => {
-    authController.login(req, res, next)
+    return authController.login(req, res, next)
   },
 )
 
 authRouter.get('/self', authenticate, (req: Request, res: Response) => {
-  authController.self(req as authRequest, res)
+  return authController.self(req as authRequest, res)
 })
 
 authRouter.post(
   '/refresh',
   validateRefreshToken,
   (req: Request, res: Response, next: NextFunction) => {
-    authController.refresh(req as authRequest, res, next)
+    return authController.refresh(req as authRequest, res, next)
   },
 )
 
@@ -65,7 +65,7 @@ authRouter.post(
   authenticate,
   parseRefreshToken,
   (req: Request, res: Response, next: NextFunction) => {
-    authController.logout(req as authRequest, res, next)
+    return authController.logout(req as authRequest, res, next)
   },
 )
 

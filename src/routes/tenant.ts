@@ -26,12 +26,12 @@ router.post(
   canAccess([Roles.ADMIN]),
   tenantCreateValidator,
   (req: Request, res: Response, next: NextFunction) => {
-    tenantController.create(req, res, next)
+    return tenantController.create(req, res, next)
   },
 )
 
 router.get('/', (req: Request, res: Response, next: NextFunction) => {
-  tenantController.getAll(req, res, next)
+  return tenantController.getAll(req, res, next)
 })
 
 router.get(
@@ -39,7 +39,7 @@ router.get(
   authenticate,
   canAccess([Roles.ADMIN]),
   (req: Request, res: Response, next: NextFunction) => {
-    tenantController.getOne(req, res, next)
+    return tenantController.getOne(req, res, next)
   },
 )
 
@@ -49,7 +49,7 @@ router.patch(
   canAccess([Roles.ADMIN]),
   tenantPatchValidator,
   (req: Request, res: Response, next: NextFunction) => {
-    tenantController.updateOne(req, res, next)
+    return tenantController.updateOne(req, res, next)
   },
 )
 
@@ -58,7 +58,7 @@ router.delete(
   authenticate,
   canAccess([Roles.ADMIN]),
   (req: Request, res: Response, next: NextFunction) => {
-    tenantController.deleteOne(req, res, next)
+    return tenantController.deleteOne(req, res, next)
   },
 )
 
