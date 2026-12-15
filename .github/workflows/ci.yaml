@@ -20,13 +20,13 @@ jobs:
       - name: Test and coverage
         run: npm run test
         env:
-          DB_HOST: ${{secrets.Test_DB_HOST}}
-          DB_PORT: ${{secrets.Test_DB_PORT}}
-          DB_USERNAME: ${{secrets.Test_DB_USERNAME}}
-          DB_NAME: ${{secrets.Test_DB_NAME}}
-          REFRESH_TOKEN_SECRET: ${{secrets.Test_REFRESH_TOKEN_SECRET}}
-          JWKS_URI: ${{secrets.Test_JWKS_URI}}
-          PRIVATE_KEY: ${{secrets.Test_PRIVATE_KEY}}
+          DB_HOST: ${{secrets.TEST_DB_HOST}}
+          DB_PORT: ${{secrets.TEST_DB_PORT}}
+          DB_USERNAME: ${{secrets.TEST_DB_USERNAME}}
+          DB_NAME: ${{secrets.TEST_DB_NAME}}
+          REFRESH_TOKEN_SECRET: ${{secrets.TEST_REFRESH_TOKEN_SECRET}}
+          JWKS_URI: ${{secrets.TEST_JWKS_URI}}
+          PRIVATE_KEY: ${{secrets.TEST_PRIVATE_KEY}}
       - name: Build-ts
         run: npm run build
       - name: SonarCloud Scan
