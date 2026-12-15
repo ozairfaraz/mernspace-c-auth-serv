@@ -1,5 +1,3 @@
-import fs from 'fs'
-import path from 'path'
 import createHttpError from 'http-errors'
 import { sign } from 'jsonwebtoken'
 import { type JwtPayload } from 'jsonwebtoken'
@@ -12,11 +10,13 @@ export class TokenService {
   constructor(private refreshTokenRepository: Repository<RefreshToken>) {}
 
   generateAccessToken(payload: JwtPayload) {
-    let privateKey: Buffer
+    let privateKey: string
+    if (!Config.PRIVATE_KEY) {
+      const err = createHttpError(500, 'Secret Key is not set')
+      throw err
+    }
     try {
-      privateKey = fs.readFileSync(
-        path.join(__dirname, '../../certs/privateKey.pem'),
-      )
+      privateKey = Config.PRIVATE_KEY
     } catch {
       const err = createHttpError(500, 'Error in reading the private key')
       throw err
