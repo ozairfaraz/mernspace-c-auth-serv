@@ -12,6 +12,29 @@ jobs:
   build-and-test:
     name: Build the project
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: root
+          POSTGRES_PASSWORD: root
+          POSTGRES_DB: mernstack_auth_service_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U root -d mernstack_auth_service_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      DB_NAME: mernstack_auth_service_test
+      REFRESH_TOKEN_SECRET: testsecret
+      JWKS_URI: http://localhost:3000/.well-known/jwks.json
+      PRIVATE_KEY: ${{ secrets.TEST_PRIVATE_KEY }}
     steps:
       - uses: actions/checkout@v4
       - name: Set up Node.js
@@ -25,21 +48,13 @@ jobs:
         run: npm run lint:check
       - name: Test and coverage
         run: npm run test
-        env:
-          DB_HOST: ${{secrets.TEST_DB_HOST}}
-          DB_PORT: ${{secrets.TEST_DB_PORT}}
-          DB_USERNAME: ${{secrets.TEST_DB_USERNAME}}
-          DB_NAME: ${{secrets.TEST_DB_NAME}}
-          REFRESH_TOKEN_SECRET: ${{secrets.TEST_REFRESH_TOKEN_SECRET}}
-          JWKS_URI: ${{secrets.TEST_JWKS_URI}}
-          PRIVATE_KEY: ${{secrets.TEST_PRIVATE_KEY}}
       - name: Build-ts
         run: npm run build
       - name: SonarCloud Scan
         uses: SonarSource/sonarqube-scan-action@v4
         env:
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-          SONAR_TOKEN: ${{secrets.SONAR_TOKEN}}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
   # docker image job
   build-and-push-docker:

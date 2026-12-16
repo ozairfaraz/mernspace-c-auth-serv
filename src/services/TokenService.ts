@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import createHttpError from 'http-errors'
 import { sign } from 'jsonwebtoken'
 import { type JwtPayload } from 'jsonwebtoken'
@@ -11,16 +13,21 @@ export class TokenService {
 
   generateAccessToken(payload: JwtPayload) {
     let privateKey: string
-    if (!Config.PRIVATE_KEY) {
-      const err = createHttpError(500, 'Secret Key is not set')
-      throw err
+
+    if (Config.PRIVATE_KEY) {
+      privateKey = Config.PRIVATE_KEY.replace(/\\n/g, '\n')
+    } else {
+      try {
+        privateKey = fs.readFileSync(
+          path.join(__dirname, '../../certs/privateKey.pem'),
+          'utf-8',
+        )
+      } catch {
+        const err = createHttpError(500, 'Secret Key is not set')
+        throw err
+      }
     }
-    try {
-      privateKey = Config.PRIVATE_KEY
-    } catch {
-      const err = createHttpError(500, 'Error in reading the private key')
-      throw err
-    }
+
     const accessToken = sign(payload, privateKey, {
       algorithm: 'RS256',
       expiresIn: '1h',

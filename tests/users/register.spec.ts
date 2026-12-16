@@ -22,7 +22,7 @@ describe('POST /auth/register', () => {
   })
 
   afterAll(async () => {
-    await connection.destroy()
+    if (connection) await connection.destroy()
   })
 
   describe('given all fiels', () => {
