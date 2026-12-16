@@ -3,9 +3,11 @@ on:
   pull_request:
     branches:
       - main
+      - master
   push:
     branches:
       - main
+      - master
 jobs:
   build-and-test:
     name: Build the project
@@ -43,7 +45,7 @@ jobs:
     name: Build and Push Docker Image
     needs: build-and-test
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref_name == github.event.repository.default_branch && github.event_name == 'push'
     env:
       IMAGE_NAME: ozairfaraz/mernstack_auth_service
       IMAGE_TAG: build-${{ github.run_number }}
