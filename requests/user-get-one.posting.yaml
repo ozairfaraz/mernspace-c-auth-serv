@@ -1,0 +1,2 @@
+name: user-get-one
+url: http://localhost:3000/users/1

@@ -1,0 +1,13 @@
+name: tenant-create
+method: POST
+url: http://localhost:3000/tenants
+body:
+  content: |-
+    {
+      "name": "Acme Corp",
+      "address": "123 Main Street"
+    }
+  content_type: application/json
+headers:
+  - name: content-type
+    value: application/json

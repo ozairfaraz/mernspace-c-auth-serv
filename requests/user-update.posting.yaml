@@ -1,0 +1,13 @@
+name: user-update
+method: PATCH
+url: http://localhost:3000/users/1
+body:
+  content: |-
+    {
+      "firstName": "Jane",
+      "lastName": "Doe"
+    }
+  content_type: application/json
+headers:
+  - name: content-type
+    value: application/json
