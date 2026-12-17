@@ -1,0 +1,2 @@
+name: tenant-get-all
+url: http://localhost:3000/tenants

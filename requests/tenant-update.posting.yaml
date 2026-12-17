@@ -1,0 +1,13 @@
+name: tenant-update
+method: PATCH
+url: http://localhost:3000/tenants/1
+body:
+  content: |-
+    {
+      "name": "Acme Corp Updated",
+      "address": "456 Second Street"
+    }
+  content_type: application/json
+headers:
+  - name: content-type
+    value: application/json

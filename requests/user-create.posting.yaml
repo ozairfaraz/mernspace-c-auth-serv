@@ -1,0 +1,17 @@
+name: user-create
+method: POST
+url: http://localhost:3000/users
+body:
+  content: |-
+    {
+      "firstName": "Jane",
+      "lastName": "Doe",
+      "email": "jane.doe@example.com",
+      "password": "password123",
+      "role": "manager",
+      "tenantId": 1
+    }
+  content_type: application/json
+headers:
+  - name: content-type
+    value: application/json

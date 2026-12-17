@@ -1,0 +1,3 @@
+name: tenant-delete
+method: DELETE
+url: http://localhost:3000/tenants/1
