@@ -1,4 +1,4 @@
-name: user-create
+name: manager-create
 method: POST
 url: http://localhost:3000/users
 body:

@@ -1,4 +1,4 @@
-name: user-update
+name: manager-update
 method: PATCH
 url: http://localhost:3000/users/1
 body:
