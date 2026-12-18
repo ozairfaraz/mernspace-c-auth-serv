@@ -1,2 +1,2 @@
-name: self
+name: customer-self
 url: http://localhost:3000/auth/self

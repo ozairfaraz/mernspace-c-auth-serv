@@ -1,9 +1,11 @@
-name: login
+name: customer-register
 method: POST
-url: http://localhost:3000/auth/login
+url: http://localhost:3000/auth/register
 body:
   content: |-
     {
+            "firstName": "Faraz",
+            "lastName": "Ozair",
             "email": "farazozair5@gmail.com",
             "password": "jelly"
           }

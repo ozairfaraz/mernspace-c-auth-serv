@@ -1,2 +1,2 @@
-name: user-get-all
+name: manager-get-all
 url: http://localhost:3000/users
