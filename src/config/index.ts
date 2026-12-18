@@ -18,6 +18,10 @@ const {
   REFRESH_TOKEN_SECRET,
   JWKS_URI,
   PRIVATE_KEY,
+  ADMIN_FIRST_NAME,
+  ADMIN_LAST_NAME,
+  ADMIN_EMAIL,
+  ADMIN_PASSWORD,
 } = process.env
 
 export const Config = {
@@ -31,4 +35,8 @@ export const Config = {
   REFRESH_TOKEN_SECRET,
   JWKS_URI,
   PRIVATE_KEY,
+  ADMIN_FIRST_NAME,
+  ADMIN_LAST_NAME,
+  ADMIN_EMAIL,
+  ADMIN_PASSWORD,
 }

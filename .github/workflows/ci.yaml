@@ -35,6 +35,10 @@ jobs:
       REFRESH_TOKEN_SECRET: testsecret
       JWKS_URI: http://localhost:3000/.well-known/jwks.json
       PRIVATE_KEY: ${{ secrets.TEST_PRIVATE_KEY }}
+      ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+      ADMIN_FIRST_NAME: ${{ secrets.ADMIN_FIRST_NAME }}
+      ADMIN_LAST_NAME: ${{ secrets.ADMIN_LAST_NAME }}
     steps:
       - uses: actions/checkout@v4
       - name: Set up Node.js
