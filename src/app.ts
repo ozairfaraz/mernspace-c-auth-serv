@@ -25,7 +25,7 @@ app.use(cookieParser())
 app.use(
   cors({
     // TODO: move to .env file
-    origin: ['http://localhost:5174'],
+    origin: ['http://localhost:5173'],
     credentials: true,
   }),
 )
