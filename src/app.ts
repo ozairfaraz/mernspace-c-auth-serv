@@ -13,6 +13,7 @@ import tenantRouter from './routes/tenant'
 import userRouter from './routes/user'
 import cookieParser from 'cookie-parser'
 import path from 'path'
+import cors from 'cors'
 
 const app = express()
 
@@ -21,6 +22,13 @@ app.use(
 )
 app.use(express.json())
 app.use(cookieParser())
+app.use(
+  cors({
+    // TODO: move to .env file
+    origin: ['http://localhost:5174'],
+    credentials: true,
+  }),
+)
 
 app.get('/', (_req: Request, res: Response): void => {
   res.send('server is running healthy')
